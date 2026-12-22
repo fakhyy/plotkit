@@ -12,3 +12,8 @@ dist-ssr
 __unconfig*
 todos.json
 mcp-todos.json
+
+# Editor swap/backup files (can contain copies of .env secrets)
+*.swp
+*.swo
+*~

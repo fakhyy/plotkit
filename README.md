@@ -4,6 +4,11 @@
 
 [Use it at plotkit.fakhyy.com](https://plotkit.fakhyy.com) · [Self-host it](#self-hosting) · [MIT license](LICENSE)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <img alt="The Plotkit editor: a data table on the left, a bar chart of monthly revenue and expenses in the middle, and customization settings on the right." src="docs/screenshot-light.png">
+</picture>
+
 ## Features
 
 - **Import:** CSV/TSV files up to 400 KB, or cells pasted from Excel, Google Sheets or Numbers. Up to 1,000 rows and 10 series, with errors pointed out by row and column.

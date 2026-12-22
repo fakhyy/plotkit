@@ -1,0 +1,61 @@
+# Self-hosting Plotkit: PostgreSQL, a one-off migration and the app.
+#
+#   cp .env.example .env    # fill in the values marked "required"
+#   docker compose up -d
+#
+# For local development, use docker-compose.dev.yml (`bun run db:up`).
+
+x-build: &build
+  context: .
+  args:
+    VITE_SITE_URL: ${VITE_SITE_URL:-http://localhost:3000}
+    VITE_APP_TITLE: ${VITE_APP_TITLE:-}
+
+x-database-url: &database-url postgres://${POSTGRES_USER:-plotkit}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-plotkit}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-plotkit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-plotkit}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      # The very first start initialises the database, which can take a while.
+      start_period: 120s
+
+  # Applies the SQL in drizzle/ and exits; the app waits for it.
+  migrate:
+    build:
+      <<: *build
+      target: build
+    command: ["bunx", "drizzle-kit", "migrate"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: *build
+    image: plotkit:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: *database-url
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:

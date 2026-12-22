@@ -1,0 +1,11 @@
+{
+	"name": "Plotkit",
+	"short_name": "Plotkit",
+	"icons": [
+		{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+	],
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#ff704e"
+}

@@ -7,7 +7,6 @@ import {
   ChartSplineIcon,
   DatabaseIcon,
   DonutIcon,
-  Maximize2Icon,
   MoreHorizontalIcon,
   PlusIcon,
   Trash2Icon,
@@ -257,7 +256,7 @@ export function Data({ c, patch, className }: PanelProps) {
             <TableHead
               className={cn(
                 "h-9 w-9 min-w-9 border-e p-0 text-center text-muted-foreground text-xs",
-                large && "sticky start-0 top-0 z-20 w-12 min-w-12 bg-muted",
+                large && "sticky inset-s-0 top-0 z-20 w-12 min-w-12 bg-muted",
               )}
             >
               #
@@ -271,7 +270,7 @@ export function Data({ c, patch, className }: PanelProps) {
                   large
                     ? cn(
                         "sticky top-0 z-10 min-w-40 bg-muted",
-                        !j && "sm:start-[47px] sm:z-20",
+                        !j && "sm:inset-s-11.75 sm:z-20",
                       )
                     : j
                       ? "min-w-24"
@@ -291,7 +290,7 @@ export function Data({ c, patch, className }: PanelProps) {
                 <TableCell
                   className={cn(
                     "group/number relative w-9 min-w-9 border-e bg-muted/50 p-0 text-center text-muted-foreground text-xs",
-                    large && "sticky start-0 z-10 bg-muted",
+                    large && "sticky inset-s-0 z-10 bg-muted",
                   )}
                 >
                   {i}
@@ -316,7 +315,7 @@ export function Data({ c, patch, className }: PanelProps) {
                       "border-e p-0 last:border-e-0",
                       large &&
                         !j &&
-                        "bg-popover sm:sticky sm:start-[47px] sm:z-10",
+                        "bg-popover sm:sticky sm:inset-s-11.75 sm:z-10",
                     )}
                   >
                     {cell(i, j, large)}
@@ -349,13 +348,13 @@ export function Data({ c, patch, className }: PanelProps) {
             return (
               <Tooltip key={k}>
                 <TooltipTrigger
+                  value={k}
+
                   render={
                     <ToggleGroupItem
                       value={k}
-                      size="sm"
-                      // Icon-only, so the label names the button for screen readers.
+                      size="lg"
                       aria-label={`${k} chart`}
-                      className="h-auto min-w-0 flex-col gap-1.5 px-0 py-2.5 text-muted-foreground text-xs data-pressed:text-foreground"
                     />
                   }
                 >
